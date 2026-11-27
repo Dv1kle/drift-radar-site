@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Radar Support</title>
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root { color-scheme: light; --ink: #14120F; --bone: #F2ECDF; --stone: #6E6656; --line: #DED5C2; --link: #C43A00; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bone); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.006em; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+.lockup { display: block; width: 210px; margin: 0 0 44px -5px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1; margin: 0 0 14px; font-weight: 600; letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; line-height: 1.15; margin: 44px 0 10px; font-weight: 600; letter-spacing: -.03em; }
+p.lead { color: var(--stone); margin: 0; font-size: 1.2rem; line-height: 1.45; }
+a { color: var(--link); text-underline-offset: 3px; }
+nav { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; }
+nav a { margin-right: 20px; }
+li { margin-bottom: 8px; }
+code { font-size: .94em; background: #E8DFCC; border-radius: 4px; padding: 1px 6px; }
+.hero { background: #14110E url(assets/hero.jpg) right center/cover; color: var(--bone); }
+.hero div { max-width: 1120px; margin: 0 auto; padding: 40px 20px 84px; min-height: 480px; }
+.hero .lockup { margin-bottom: 72px; }
+.hero h1 { max-width: 9.5em; }
+.hero p { max-width: 24em; color: #CFC6B4; margin: 0; font-size: 1.15rem; line-height: 1.45; }
+@media (max-width: 760px) { .hero { background-position: 78% center; } .hero div { min-height: 560px; background: linear-gradient(180deg, rgba(20,17,14,.92) 0, rgba(20,17,14,.5) 60%, rgba(20,17,14,.1)); } }
+</style>
+</head>
+<body>
+<main>
+<a href="index.html"><img class="lockup" src="assets/lockup-horizontal.svg" alt="Drift Radar"></a>
+<h1>Support</h1>
+<p class="lead">Help with Drift Radar for Jira and Confluence.</p>
+
+<h2>Get help</h2>
+<p>Open an issue at <a href="https://github.com/Dv1kle/drift-radar-site/issues/new">github.com/Dv1kle/drift-radar-site/issues</a>. Say what you did, what you expected to see and what you saw instead. Issues are public: do not post your site address, page content, personal data or passwords.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>No findings yet.</strong> Assessment usually takes 15-30 seconds after an issue moves to Done. Click Refresh, or Scan now in the issue panel. A page found only by a key mention may need a few minutes of search indexing; a linked page is found immediately.</li>
+<li><strong>A finding stays open after the page was fixed.</strong> The re-check starts when someone views the page, the issue's findings or the project page, or within the hour. If the old statement is still on the page, the finding stays open with a new reason.</li>
+<li><strong>"Drift Radar is not connected to Confluence on this site".</strong> The app is installed only in Jira. Install it in Confluence with the same installation link.</li>
+<li><strong>"Daily AI limit reached" or "Monthly AI limit reached".</strong> Each site has an AI budget per day and per month, and one work item has its own per day. The waiting pages are checked automatically when the budget renews, at 00:00 UTC.</li>
+<li><strong>A finding shows "error".</strong> The reason says why, for example the app cannot read the page. Click Retry.</li>
+<li><strong>The wide panel's button is missing on an issue.</strong> In software projects it is behind the apps icon and needs edit permission. The Drift Radar section in the issue sidebar is always there.</li>
+<li><strong>A comment is authored by the app.</strong> Comments are posted as the user who clicked. When that user cannot comment on the page through the app, the app posts the comment itself and adds "Applied through Drift Radar by a reviewer of KEY".</li>
+<li><strong>"Allow access" appears.</strong> Forge asks each user once per installation. Click it once in Jira and once in Confluence.</li>
+<li><strong>Drift Steward is listed twice in Rovo.</strong> The app has one installation in Jira and one in Confluence; each lists the agent. Both work.</li>
+<li><strong>Load demo data says "could not move to Done".</strong> The project's workflow has no transition to a Done status. Move the issue manually.</li>
+</ul>
+
+<h2>Requirements</h2>
+<ul>
+<li>Jira and Confluence on the same site, with the app installed in both.</li>
+<li>Rovo on the site for the Drift Steward agent.</li>
+<li>For external MCP clients, a site admin enables the tools under Atlassian Administration → the site → Site settings → Connected apps → Drift Radar → View app details → Tools, for both the Jira and the Confluence entry.</li>
+</ul>
+
+<nav>
+<a href="index.html">Drift Radar</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Radar: Terms</title>
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root { color-scheme: light; --ink: #14120F; --bone: #F2ECDF; --stone: #6E6656; --line: #DED5C2; --link: #C43A00; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bone); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.006em; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+.lockup { display: block; width: 210px; margin: 0 0 44px -5px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1; margin: 0 0 14px; font-weight: 600; letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; line-height: 1.15; margin: 44px 0 10px; font-weight: 600; letter-spacing: -.03em; }
+p.lead { color: var(--stone); margin: 0; font-size: 1.2rem; line-height: 1.45; }
+a { color: var(--link); text-underline-offset: 3px; }
+nav { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; }
+nav a { margin-right: 20px; }
+li { margin-bottom: 8px; }
+code { font-size: .94em; background: #E8DFCC; border-radius: 4px; padding: 1px 6px; }
+.hero { background: #14110E url(assets/hero.jpg) right center/cover; color: var(--bone); }
+.hero div { max-width: 1120px; margin: 0 auto; padding: 40px 20px 84px; min-height: 480px; }
+.hero .lockup { margin-bottom: 72px; }
+.hero h1 { max-width: 9.5em; }
+.hero p { max-width: 24em; color: #CFC6B4; margin: 0; font-size: 1.15rem; line-height: 1.45; }
+@media (max-width: 760px) { .hero { background-position: 78% center; } .hero div { min-height: 560px; background: linear-gradient(180deg, rgba(20,17,14,.92) 0, rgba(20,17,14,.5) 60%, rgba(20,17,14,.1)); } }
+</style>
+</head>
+<body>
+<main>
+<a href="index.html"><img class="lockup" src="assets/lockup-horizontal.svg" alt="Drift Radar"></a>
+<h1>Terms of use</h1>
+<p class="lead">The short version: Drift Radar suggests, you decide.</p>
+
+<h2>The service</h2>
+<p>Drift Radar is a Forge app for Jira and Confluence. It is provided free of charge, as is, without warranty of any kind. The developer may change, pause or stop the app at any time.</p>
+
+<h2>Suggestions, not edits</h2>
+<p>Findings and draft corrections are produced by a language model and can be wrong. The app never edits a page body; it posts a comment only when a user clicks to do so. You are responsible for checking a suggestion before you act on it.</p>
+
+<h2>AI limits</h2>
+<p>Each site has a budget for AI checks per day, per month and per work item. When a limit is reached, checks wait until the budget renews. The developer may switch AI checks off for all sites to keep costs under control; findings already made stay visible.</p>
+
+<h2>Your data</h2>
+<p>The app runs on Atlassian Forge and does not send your data outside Atlassian. What it reads and stores is described in the <a href="privacy.html">privacy notice</a>. Your use of Jira and Confluence remains subject to your agreement with Atlassian.</p>
+
+<h2>Liability</h2>
+<p>To the extent the law allows, the developer is not liable for any loss arising from the use of the app or of its suggestions.</p>
+
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/Dv1kle/drift-radar-site/issues">github.com/Dv1kle/drift-radar-site/issues</a>. Issues are public, so do not include anything from your site.</p>
+
+<nav>
+<a href="index.html">Drift Radar</a>
+<a href="privacy.html">Privacy</a>
+<a href="support.html">Support</a>
+</nav>
+</main>
+</body>
+</html>

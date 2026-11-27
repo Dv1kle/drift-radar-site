@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Radar Privacy</title>
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root { color-scheme: light; --ink: #14120F; --bone: #F2ECDF; --stone: #6E6656; --line: #DED5C2; --link: #C43A00; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bone); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.006em; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+.lockup { display: block; width: 210px; margin: 0 0 44px -5px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1; margin: 0 0 14px; font-weight: 600; letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; line-height: 1.15; margin: 44px 0 10px; font-weight: 600; letter-spacing: -.03em; }
+p.lead { color: var(--stone); margin: 0; font-size: 1.2rem; line-height: 1.45; }
+a { color: var(--link); text-underline-offset: 3px; }
+nav { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; }
+nav a { margin-right: 20px; }
+li { margin-bottom: 8px; }
+code { font-size: .94em; background: #E8DFCC; border-radius: 4px; padding: 1px 6px; }
+.hero { background: #14110E url(assets/hero.jpg) right center/cover; color: var(--bone); }
+.hero div { max-width: 1120px; margin: 0 auto; padding: 40px 20px 84px; min-height: 480px; }
+.hero .lockup { margin-bottom: 72px; }
+.hero h1 { max-width: 9.5em; }
+.hero p { max-width: 24em; color: #CFC6B4; margin: 0; font-size: 1.15rem; line-height: 1.45; }
+@media (max-width: 760px) { .hero { background-position: 78% center; } .hero div { min-height: 560px; background: linear-gradient(180deg, rgba(20,17,14,.92) 0, rgba(20,17,14,.5) 60%, rgba(20,17,14,.1)); } }
+</style>
+</head>
+<body>
+<main>
+<a href="index.html"><img class="lockup" src="assets/lockup-horizontal.svg" alt="Drift Radar"></a>
+<h1>Privacy</h1>
+<p class="lead">How Drift Radar handles data on your Atlassian site.</p>
+
+<h2>What the app reads</h2>
+<ul>
+<li>Jira issues: key, project, summary, description, comments, status, resolution, parent and remote links. Comments and the parent are read to find links to Confluence pages; the last five comments without a visibility restriction are also given to the language model.</li>
+<li>Confluence pages linked from an issue or its parent, linked in the issue text, mentioning the issue key, or found by searching for up to three phrases taken from the issue: title, content and version number.</li>
+<li>Titles and status of pull requests linked to an issue, read through the Atlassian Teamwork Graph when a user runs Scan now or Re-check all.</li>
+<li>Page contributors (Atlassian account IDs), read through the Teamwork Graph when a user clicks Notify owners, or the page owner and author when no contributors are returned.</li>
+</ul>
+<p>Views, the agent and the line under a page title name only pages and issues that the current user is allowed to open. If the check of pages fails, a view shows page IDs and statuses without titles or text; if the check of issues fails, findings are hidden. Counters (the label in the issue sidebar, the tooltip under a page title) count all open findings.</p>
+
+<h2>Where it is processed</h2>
+<p>All processing runs on Atlassian Forge. The language model is called through Forge LLMs, the model service provided by Atlassian as part of Forge. The app declares no external network access, so data does not leave Atlassian. The app uses no third-party services and no analytics or tracking.</p>
+
+<h2>What is stored</h2>
+<ul>
+<li><strong>Findings in Forge app storage:</strong> page ID, title and URL, issue key, project key, how the page was found, confidence, affected section headings, reason, draft correction, the quoted words of the page and their proposed replacement, status, timestamps, linked pull request titles, the page version that was checked, and the time owners were notified. Processing markers expire within 3 hours, the search phrases of an issue after 30 days, the mark of an issue that waits for its check and the answers for the parts of a long page that is not read to the end after 35 days, a hash of the issue text at its last move to Done after 360 days.</li>
+<li><strong>A <code>drift-radar</code> content property on pages with findings</strong> with the finding details except the page title and the issue summary (up to 10 findings per page, drafts trimmed to 4000 characters, other text to 1000), so the Confluence side of the app can show them. Like any content property, it can be read through the Confluence REST API by people who can open the page. For an issue that had a security level or restricted access when it was last checked, it holds only a status and two timestamps; a restriction added later starts such a check when Jira reports the change.</li>
+<li><strong>A <code>drift-radar</code> issue property</strong> with the IDs of the pages connected to the issue, so both sides of the app can find them.</li>
+<li><strong>Comments the app posts</strong> on pages when a user clicks Apply draft as comment or Notify owners. Notify owners @mentions up to three people.</li>
+<li><strong>Demo content:</strong> Load demo data, only when a user clicks it, creates three Jira issues and three Confluence pages.</li>
+</ul>
+<p>Contributor account IDs are used to write the mention and are not stored by the app. Forge function logs, kept by the Forge platform and visible to the app developer, contain identifiers such as issue keys and page IDs and error messages, not page content.</p>
+
+<h2>Retention and deletion</h2>
+<p>Uninstalling the app removes its Forge app storage. Content properties, issue properties, comments and demo content are regular Confluence and Jira data: they remain after uninstalling and can be deleted in Confluence and Jira by users with the right permissions.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: open an issue at <a href="https://github.com/Dv1kle/drift-radar-site/issues">github.com/Dv1kle/drift-radar-site/issues</a>. Issues are public, so do not include page content, personal data or anything from your site.</p>
+
+<nav>
+<a href="index.html">Drift Radar</a>
+<a href="support.html">Support</a>
+<a href="terms.html">Terms</a>
+</nav>
+</main>
+</body>
+</html>

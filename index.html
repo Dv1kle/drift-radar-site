@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Radar</title>
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root { color-scheme: light; --ink: #14120F; --bone: #F2ECDF; --stone: #6E6656; --line: #DED5C2; --link: #C43A00; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bone); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.006em; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+.lockup { display: block; width: 210px; margin: 0 0 44px -5px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1; margin: 0 0 14px; font-weight: 600; letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; line-height: 1.15; margin: 44px 0 10px; font-weight: 600; letter-spacing: -.03em; }
+p.lead { color: var(--stone); margin: 0; font-size: 1.2rem; line-height: 1.45; }
+a { color: var(--link); text-underline-offset: 3px; }
+nav { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; }
+nav a { margin-right: 20px; }
+li { margin-bottom: 8px; }
+code { font-size: .94em; background: #E8DFCC; border-radius: 4px; padding: 1px 6px; }
+.hero { background: #14110E url(assets/hero.jpg) right center/cover; color: var(--bone); max-width: 1120px; width: calc(100% - 32px); margin: 16px auto 0; border-radius: 12px; overflow: hidden; }
+.hero div { padding: 40px 36px 84px; min-height: 480px; }
+.hero .lockup { margin-bottom: 72px; }
+.hero h1 { max-width: 9.5em; }
+.hero p { max-width: 24em; color: #CFC6B4; margin: 0; font-size: 1.15rem; line-height: 1.45; }
+@media (max-width: 760px) { .hero { background-position: 78% center; } .hero div { min-height: 560px; padding: 28px 24px 64px; background: linear-gradient(180deg, rgba(20,17,14,.92) 0, rgba(20,17,14,.5) 60%, rgba(20,17,14,.1)); } }
+</style>
+</head>
+<body>
+<header class="hero"><div>
+<img class="lockup" src="assets/lockup-horizontal-on-dark.svg" alt="Drift Radar">
+<h1>Close a ticket. See which pages it just made wrong.</h1>
+<p>Drift Radar finds the Confluence pages that finished Jira work made inaccurate, and drafts the correction.</p>
+</div></header>
+<main>
+
+<h2>What it does</h2>
+<p>When a Jira work item moves to Done, Drift Radar collects the Confluence pages connected to it: pages linked from the issue or its parent, pages linked in its text, pages that mention its key, and pages found by searching for phrases the change touches. For each page it asks an Atlassian-hosted language model (Forge LLMs) whether the finished work made a statement on the page wrong. Each finding has a confidence, the affected sections, a reason and a draft correction. When the page is corrected, the finding resolves by itself.</p>
+
+<h2>Where you see it</h2>
+<ul>
+<li><strong>Jira issue:</strong> a section in the sidebar with the pages this issue may have made outdated, with Looks right, Apply draft as comment and Notify owners.</li>
+<li><strong>Jira project page:</strong> every finding in the project, filtered by status.</li>
+<li><strong>Confluence page byline:</strong> "Possibly outdated by KEY" under the page title, opening the finding and its actions.</li>
+<li><strong>Rovo agent Drift Steward</strong> and an <strong>MCP server</strong> for external AI clients: ask which docs are stale, why a page is flagged, or what an issue affects.</li>
+</ul>
+
+<h2>How it works</h2>
+<p>Drift Radar is built on Atlassian Forge and installed in Jira and Confluence on the same site. It reads only what it needs to judge a page, runs entirely on the Forge platform and does not send data to third-party services. A person always decides: the app posts suggested corrections as page comments and never edits the page body.</p>
+
+<nav>
+<a href="privacy.html">Privacy</a>
+<a href="support.html">Support</a>
+<a href="terms.html">Terms</a>
+</nav>
+</main>
+</body>
+</html>
