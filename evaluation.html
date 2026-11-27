@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Radar: Evaluation</title>
+<link rel="icon" href="assets/icon.svg">
+<style>
+:root { color-scheme: light; --ink: #14120F; --bone: #F2ECDF; --stone: #6E6656; --line: #DED5C2; --link: #C43A00; --orange: #FF4F00; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bone); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.006em; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+.lockup { display: block; width: 210px; margin: 0 0 44px -5px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1; margin: 0 0 14px; font-weight: 600; letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; line-height: 1.15; margin: 48px 0 12px; font-weight: 600; letter-spacing: -.03em; }
+p.lead { color: var(--stone); margin: 0; font-size: 1.2rem; line-height: 1.45; }
+a { color: var(--link); text-underline-offset: 3px; }
+nav { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; }
+nav a { margin-right: 20px; }
+li { margin-bottom: 8px; }
+code { font-size: .94em; background: #E8DFCC; border-radius: 4px; padding: 1px 6px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 36px 0 8px; }
+.stat { border-top: 3px solid var(--ink); padding-top: 12px; }
+.stat b { display: block; font-size: clamp(2.4rem, 8vw, 3.4rem); line-height: 1; font-weight: 600; letter-spacing: -.05em; }
+.stat b span { color: var(--orange); }
+.stat p { margin: 8px 0 0; color: var(--stone); font-size: .95rem; line-height: 1.4; }
+.table { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--stone); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+td.miss { color: var(--link); font-weight: 600; }
+.note { color: var(--stone); font-size: .92rem; }
+@media (max-width: 520px) { .stats { grid-template-columns: 1fr; } table { font-size: .84rem; } }
+</style>
+</head>
+<body>
+<main>
+<a href="index.html"><img class="lockup" src="assets/lockup-horizontal.svg" alt="Drift Radar"></a>
+<h1>How often is it right?</h1>
+<p class="lead">Two sets it was never tuned on, run once through the real product on 27 November 2026. Every miss is listed below.</p>
+
+<div class="stats">
+<div class="stat"><b>30<span>/30</span></b><p>pages that finished work had made wrong were found, each with the false sentence quoted</p></div>
+<div class="stat"><b>4<span>/26</span></b><p>false alarms on pages that were still right, mostly pages that did not mention a bug fix</p></div>
+</div>
+
+<h2>Results</h2>
+<div class="table"><table>
+<tr><th>Set</th><th>Cases</th><th>Wrong pages found</th><th>Right pages left alone</th></tr>
+<tr><td>Held-out cases, written before any run</td><td>40</td><td>20 of 20</td><td>19 of 20</td></tr>
+<tr><td>Real changes from the Prometheus project</td><td>16</td><td>10 of 10</td><td>3 of 6</td></tr>
+</table></div>
+<p>Each case is a Jira work item moved to Done with a Confluence page linked to it. The normal path ran: the Done trigger queued the item, Drift Radar read the page and asked Claude Haiku through Forge LLMs whether the finished work made it wrong. In the Prometheus set the quoted sentence contained the exact line the maintainers later changed, in all 10 cases. No prompt was changed after seeing any of these results.</p>
+
+<h2>How the sets were built</h2>
+<p><strong>Held-out set, 40 cases.</strong> Written by a separate author who never saw the assessment prompt, then labelled again by a second, blind annotator from the issue and page alone: both agreed on all 40.</p>
+<ul>
+<li>20 pages the work made wrong: a number in prose, in a table and in a code block, a renamed command-line flag and environment variable, a changed hostname, default, owner, schedule, permission, retention and response target, a removed feature, a removed API version, one change that breaks two sections, a runbook with a change-history list, a paraphrase with little shared wording, and two pages longer than 20,000 characters.</li>
+<li>20 pages that stay right: release notes, a changelog, two postmortems, two decision records, meeting notes, another product and another component using the same terms, two pages already updated, two internal refactors, a cosmetic fix, a change closed as Won't Do, two related pages, a purely additive feature, another plan scope, and a stated limit that remains true.</li>
+</ul>
+<p><strong>Prometheus set, 16 cases.</strong> Resolved issues of <a href="https://github.com/prometheus/prometheus">prometheus/prometheus</a> and its documentation, which is under the Apache License 2.0. The answer comes from what the maintainers did:</p>
+<ul>
+<li>10 expected wrong: the merged fix for the issue also edited a statement in the docs. The page is that doc file before the fix.</li>
+<li>6 expected right: the merged fix touched no doc file; the page is a related doc of the same time, read to make sure nothing on it became false. This answer is inferred, so it is weaker than for the 10.</li>
+<li>Issue texts are paraphrased without names, plus one sentence on what the merged fix did, because Drift Radar also reads comments and linked pull requests.</li>
+</ul>
+
+<h2>Every miss</h2>
+<div class="table"><table>
+<tr><th>Case</th><th>Expected</th><th>Got</th><th>What happened</th></tr>
+<tr><td>Deploy time limit</td><td>right</td><td class="miss">wrong, 85%</td><td>Deploys got faster, from 14 to 9 minutes. The page says they "usually finish in under 20 minutes", which is still true; the model proposed tightening it.</td></tr>
+<tr><td>Prometheus label_replace</td><td>right</td><td class="miss">wrong, 85%</td><td>A bug fix for range queries. The model said the page does not describe the fixed behaviour; nothing on it became false.</td></tr>
+<tr><td>Prometheus Azure discovery</td><td>right</td><td class="miss">wrong, 85%</td><td>A regression fix. The page already says the client ID is only required for OAuth; the model asked for a clarification.</td></tr>
+<tr><td>Prometheus config reload</td><td>right</td><td class="miss">wrong, 95%</td><td>A bug fix for files in subdirectories. The page already promises reloads for any referenced file; the model asked to mention subdirectories.</td></tr>
+</table></div>
+<p>All four pages were incomplete about the change but not wrong, and three of the changes are bug fixes. This is the main weakness we found. It is not fixed on this page: a prompt change aimed at it has to be measured on a new held-out set, not on this one.</p>
+
+<h2>All Prometheus cases</h2>
+<div class="table"><table>
+<tr><th>Change</th><th>Docs edited by maintainers</th><th>Drift Radar</th><th>Sources</th></tr>
+<tr><td>no-default-scrape-port flag removed</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/13959">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14160">fix</a></td></tr>
+<tr><td>holt_winters renamed</td><td>yes</td><td>wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/2458">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14930">fix</a></td></tr>
+<tr><td>expand-external-labels flag removed</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/14486">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14657">fix</a></td></tr>
+<tr><td>Scaleway instances without a private IP</td><td>yes</td><td>wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/13940">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/13941">fix</a></td></tr>
+<tr><td>histogram_stddev mean for custom buckets</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/16439">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/16444">fix</a></td></tr>
+<tr><td>le and quantile labels normalised</td><td>yes</td><td>wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/14485">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/15164">fix</a></td></tr>
+<tr><td>Range selections left-open</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/13213">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/13904">fix</a></td></tr>
+<tr><td>Scrape interval relabelling no longer experimental</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/13849">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/13895">fix</a></td></tr>
+<tr><td>Azure AD system-assigned identity</td><td>yes</td><td>wrong, 90%</td><td><a href="https://github.com/prometheus/prometheus/issues/13500">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/16421">fix</a></td></tr>
+<tr><td>Hetzner datacenter label deprecated</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/17803">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/17850">fix</a></td></tr>
+<tr><td>histogram_fraction NaN fix</td><td>no</td><td>right</td><td><a href="https://github.com/prometheus/prometheus/issues/17367">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/17424">fix</a></td></tr>
+<tr><td>label_replace merge in range queries</td><td>no</td><td class="miss">wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/15114">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/17703">fix</a></td></tr>
+<tr><td>Docker discovery on IPv6-only networks</td><td>no</td><td>right</td><td><a href="https://github.com/prometheus/prometheus/issues/18713">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/18778">fix</a></td></tr>
+<tr><td>Azure discovery identity regression</td><td>no</td><td class="miss">wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/16634">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/18323">fix</a></td></tr>
+<tr><td>Remote write sample age limit corruption</td><td>no</td><td>right</td><td><a href="https://github.com/prometheus/prometheus/issues/13979">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14078">fix</a></td></tr>
+<tr><td>Config reload for files in subdirectories</td><td>no</td><td class="miss">wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/15673">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/16340">fix</a></td></tr>
+</table></div>
+<p class="note">Page excerpts come from the Prometheus documentation, copyright The Prometheus Authors, Apache License 2.0, converted to Confluence format and trimmed to the relevant sections.</p>
+
+<h2>Run notes</h2>
+<ul>
+<li>The first Prometheus run loaded only 13 of the 16 cases: real documents share titles, and Confluence refused a second page with the same title. The loader now numbers its evaluation pages, and the whole set was run again; the tables show that complete second run.</li>
+<li>Between the two runs the 13 shared cases gave the same verdict except one: the sample-age-limit fix was flagged at 85% without a quoted sentence the first time and passed the second time. The model is not fully deterministic at the edge.</li>
+<li>Confidence does not separate the misses cleanly: three came at 85% and one at 95%, while some correct findings came at 85-90%.</li>
+<li>The 69 assessments of all runs cost about 28 cents of Forge LLM usage in total.</li>
+</ul>
+
+<h2>What this does and does not show</h2>
+<p>On documents written by someone who never saw the prompt, and on real changes from a large open-source project, Drift Radar found every page that had become wrong and quoted the wrong sentence. It does not give a false-alarm rate for everyday use: 26 right pages is a small sample, and the real-world ones are inferred. An earlier, smaller test set was tuned after its misses, so it is not reported here.</p>
+
+<nav>
+<a href="index.html">Drift Radar</a>
+<a href="privacy.html">Privacy</a>
+<a href="support.html">Support</a>
+<a href="terms.html">Terms</a>
+</nav>
+</main>
+</body>
+</html>
