@@ -3,54 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drift Radar</title>
+<title>Drift Radar: find the Confluence pages finished Jira work made wrong</title>
+<meta name="description" content="Drift Radar finds the Confluence pages your finished Jira work just made wrong, and shows the exact sentence. 21 of 22 wrong pages found on unseen cases, every miss published.">
 <link rel="icon" href="assets/icon.svg">
 <style>
-:root { color-scheme: light; --ink: #14120F; --bone: #F2ECDF; --stone: #6E6656; --line: #DED5C2; --link: #C43A00; }
+:root { color-scheme: light; --ink: #14120F; --bone: #F2ECDF; --stone: #6E6656; --line: #DED5C2; --link: #C43A00; --orange: #FF4F00; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bone); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.006em; }
-main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 20px 72px; }
 .lockup { display: block; width: 210px; margin: 0 0 44px -5px; }
-h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1; margin: 0 0 14px; font-weight: 600; letter-spacing: -.045em; }
-h2 { font-size: 1.45rem; line-height: 1.15; margin: 44px 0 10px; font-weight: 600; letter-spacing: -.03em; }
-p.lead { color: var(--stone); margin: 0; font-size: 1.2rem; line-height: 1.45; }
+h1 { font-size: clamp(2.1rem, 5.6vw, 3.1rem); line-height: 1.02; margin: 0 0 16px; font-weight: 600; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.45rem, 3.6vw, 1.8rem); line-height: 1.12; margin: 60px 0 12px; font-weight: 600; letter-spacing: -.035em; }
+p { margin: 0 0 12px; }
 a { color: var(--link); text-underline-offset: 3px; }
-nav { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; }
+nav { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 18px; }
 nav a { margin-right: 20px; }
-li { margin-bottom: 8px; }
-code { font-size: .94em; background: #E8DFCC; border-radius: 4px; padding: 1px 6px; }
 .hero { background: #14110E url(assets/hero.jpg) right center/cover; color: var(--bone); max-width: 1120px; width: calc(100% - 32px); margin: 16px auto 0; border-radius: 12px; overflow: hidden; }
-.hero div { padding: 40px 36px 84px; min-height: 480px; }
-.hero .lockup { margin-bottom: 72px; }
-.hero h1 { max-width: 9.5em; }
-.hero p { max-width: 24em; color: #CFC6B4; margin: 0; font-size: 1.15rem; line-height: 1.45; }
-@media (max-width: 760px) { .hero { background-position: 78% center; } .hero div { min-height: 560px; padding: 28px 24px 64px; background: linear-gradient(180deg, rgba(20,17,14,.92) 0, rgba(20,17,14,.5) 60%, rgba(20,17,14,.1)); } }
+.hero div { padding: 40px 36px 52px; min-height: 480px; background: linear-gradient(90deg, #14110E 0, rgba(20,17,14,.96) 34%, rgba(20,17,14,.55) 52%, rgba(20,17,14,0) 68%); }
+.hero .lockup { margin-bottom: 60px; }
+.hero h1 { max-width: 10.6em; }
+.hero p { max-width: 25em; color: #CFC6B4; margin: 0 0 28px; font-size: 1.15rem; line-height: 1.45; }
+.btn { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 8px; margin: 0 14px 10px 0; }
+.btn:hover { background: #FF6A26; }
+.hero a.more { color: var(--bone); white-space: nowrap; }
+.hero p.fine { font-size: .95rem; color: #A99F8C; margin: 14px 0 0; }
+.proof { max-width: 1120px; width: calc(100% - 32px); margin: 0 auto; padding: 28px 4px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.stat { border-top: 3px solid var(--ink); padding-top: 12px; }
+.stat b { display: block; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; font-weight: 600; letter-spacing: -.05em; }
+.stat b span { color: var(--orange); }
+.stat p { margin: 8px 0 0; color: var(--stone); font-size: .95rem; line-height: 1.4; }
+figure { max-width: 1120px; width: calc(100% - 32px); margin: 20px auto 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+figcaption { color: var(--stone); font-size: .92rem; padding: 10px 4px 0; }
+.wide { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.table { overflow-x: auto; margin: 16px 0 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .9rem; line-height: 1.35; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--stone); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+td:first-child { font-weight: 600; width: 36%; }
+td small { display: block; font-weight: 400; color: var(--stone); font-size: .86rem; }
+tr.us td small { color: var(--ink); }
+tr.us td { border-bottom: 3px solid var(--ink); border-top: 3px solid var(--ink); }
+tr.us td:not(:first-child) { color: var(--link); font-weight: 600; }
+.note { color: var(--stone); font-size: .9rem; }
+dl { margin: 12px 0 0; }
+dt { font-weight: 600; margin-top: 18px; }
+dd { margin: 4px 0 0; }
+.cta { border-top: 3px solid var(--ink); margin-top: 60px; padding-top: 22px; }
+.cta h2 { margin-top: 0; }
+@media (max-width: 760px) { .hero { background-position: 78% center; } .hero div { min-height: 560px; padding: 28px 24px 44px; background: linear-gradient(180deg, rgba(20,17,14,.94) 0, rgba(20,17,14,.62) 62%, rgba(20,17,14,.2)); } .proof { grid-template-columns: 1fr; gap: 14px; } }
 </style>
 </head>
 <body>
 <header class="hero"><div>
 <img class="lockup" src="assets/lockup-horizontal-on-dark.svg" alt="Drift Radar">
-<h1>Close a ticket. See which pages it just made wrong.</h1>
-<p>Drift Radar finds the Confluence pages that finished Jira work made inaccurate, and drafts the correction.</p>
+<h1>Find the Confluence pages your finished Jira work just made wrong.</h1>
+<p>When a work item moves to Done, Drift Radar reads the pages connected to it, shows the exact sentence that is no longer true and drafts the fix. It runs inside Jira and Confluence.</p>
+<a class="btn" href="https://developer.atlassian.com/console/install/fc9373d7-b299-4ed8-8dab-c718097f48b5?signature=AYABeETANLkpqP2VJjHt5pvA36MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBqSAluX25ev2%2FRv5AC%2FEagAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKPQmRIaKzLGwxAbFwIBEIA7tsTw%2Bu2BI7RA6WMSJDEKJXYKI80EfxZWA3MpXEp%2By061xW0gp9%2FJHXP%2BjSYfAbEKRo68sI7soeaAjNYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGU1EEh7aDS7h4YgyGYRAMdAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMSBRGEYQFlcKE2SqIAgEQgDsa3oGpKg6dapoV9Cp8p5jPoHwP0NnWHZxKWls%2F%2FdtKgkEObk9yduQEm5LzcHwUSXxkEefyKRJWsQie3QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAV14BMV33K4EZet4XY03aCAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAz3piYXe4vM1GayD54CARCAO216xPPCmGRNH9dnemU3E%2Bpz5jgiPWrFx4c2A4nMd4T4vKno6tI8VVYOliqJqQWEHwuFa6QxolI4enixAgAAAAAMAAAQAAAAAAAAAAAAAAAAANCl3FOZJ%2FMAk0JxEydVRvz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJgNK5AfQjG9ncdtp3jj38HfVpUt5TSKGBP3aQOdQeLqazDTNdANJ4bG8LjyrE0WMBYlktnsdz6wU%2Brdit5%2BKhDDJk%3D&amp;product=confluence&amp;product=jira">Install in Jira and Confluence</a> <a class="more" href="evaluation.html">See how it was measured</a>
+<p class="fine">Free to install. For teams that keep runbooks, setup guides and API docs in Confluence.</p>
 </div></header>
+
+<section class="proof">
+<div class="stat"><b>21<span>/22</span></b><p>wrong pages found in our published test: 54 cases it had never seen, 22 pages made wrong and 32 still right</p></div>
+<div class="stat"><b>1<span>/32</span></b><p>false alarm on the 32 pages that were still right</p></div>
+<div class="stat"><b>Every<span> miss</span></b><p>is published, with who wrote the cases: 30 by someone who never saw its prompts, 24 real changes from an open-source project. <a href="evaluation.html">Read them</a></p></div>
+</section>
+
+<div class="wide">
+<h2>The ticket says 5 retries. The runbook still says 3.</h2>
+<p>Seconds after the work item is done, the finding is in Jira: the sentence that is now false, what it should say instead, and how sure Drift Radar is. One click posts the fix as a comment on those exact words.</p>
+</div>
+<figure>
+<picture><source media="(max-width: 760px)" srcset="assets/finding-panel.jpg"><img src="assets/finding.jpg" alt="A Jira work item that raises the payment retry limit from 3 to 5, and beside it the Drift Radar finding: now on the page, up to 3 times; should say, up to 5 times; 95% confidence."></picture>
+<figcaption>A real finding on a production install: the sentence a finished work item made wrong, and the fix.</figcaption>
+</figure>
+
 <main>
 
-<h2>What it does</h2>
-<p>When a Jira work item moves to Done, Drift Radar collects the Confluence pages connected to it: pages linked from the issue or its parent, pages linked in its text, pages that mention its key, and pages found by searching for phrases the change touches. For each page it asks an Atlassian-hosted language model (Forge LLMs) whether the finished work made a statement on the page wrong. Each finding has a confidence, the affected sections, a reason and a draft correction. When the page is corrected, the finding resolves by itself.</p>
+<h2>Old is not the same as wrong.</h2>
+<p>Confluence can show you the pages nobody touched for a year. Nothing shows you the page that was right yesterday and became wrong this afternoon, when someone closed a ticket. That page still looks fresh.</p>
+<div class="table"><table>
+<tr><th></th><th>Checks the page against what the finished work changed</th><th>Clears its flag by itself once the page is fixed</th><th>Publishes its measured accuracy, misses included</th></tr>
+<tr><td>Age and review reminders<small>They tell you a page is old.</small></td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Watching Jira fields or changed files<small>They tell you something changed.</small></td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Comparing pages with each other<small>They tell you two pages disagree.</small></td><td>No</td><td>No</td><td>No</td></tr>
+<tr class="us"><td>Drift Radar<small>It tells you which sentence is now false.</small></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</table></div>
+<p class="note">Compared by approach, from the public listings of Confluence apps on 1 December 2026.</p>
 
-<h2>Where you see it</h2>
-<ul>
-<li><strong>Jira issue:</strong> a section in the sidebar with the pages this issue may have made outdated, with Looks right, Apply draft as comment and Notify owners.</li>
-<li><strong>Jira project page:</strong> every finding in the project, filtered by status.</li>
-<li><strong>Confluence page byline:</strong> "Possibly outdated by KEY" under the page title, opening the finding and its actions.</li>
-<li><strong>Rovo agent Drift Steward</strong> and an <strong>MCP server</strong> for external AI clients: ask which docs are stale, why a page is flagged, or what an issue affects.</li>
-</ul>
+<h2>It also finds the pages nobody linked to the ticket.</h2>
+<p>Besides the pages linked from the work item, Drift Radar searches Confluence for phrases the change touches and checks what it finds. A page found that way is marked "found by search".</p>
 
-<h2>How it works</h2>
-<p>Drift Radar is built on Atlassian Forge and installed in Jira and Confluence on the same site. It reads only what it needs to judge a page, runs entirely on the Forge platform and does not send data to third-party services. A person always decides: the app posts suggested corrections as page comments and never edits the page body.</p>
+<h2>See how many people already read the wrong page.</h2>
+<p>Every open finding shows how often the page was opened since it became wrong. The most-read pages come first, so the fix that matters most is at the top of the list.</p>
 
-<h2>How often it is right</h2>
-<p>On 54 cases it had never seen, 30 written by someone who never saw its prompts and 24 real changes from the Apache Airflow project, Drift Radar found 21 of the 22 pages that had become wrong and quoted the false sentence. It raised 1 false alarm on 32 pages that were still right. <a href="evaluation.html">Every case and every miss</a>.</p>
+<h2>Check before you close the ticket.</h2>
+<p>On a work item that is not done yet, one click tells you which pages will be wrong once it ships, with the sentence and the fix. Your agents can ask the same question through Rovo or MCP before a change is merged.</p>
+
+<h2>It never edits your pages. A person decides.</h2>
+<p>The fix is posted as a comment only when you click. Page owners are told only when you click. The page body is never changed by the app. When someone corrects the page, the finding closes by itself.</p>
+
+<h2>It keeps score on itself.</h2>
+<p>The numbers at the top are a published test, not a claim: 54 cases the app had never seen, 24 of them real changes from the Apache Airflow project, every miss listed. Outside English it found 12 of 12 wrong pages in German, Spanish and Japanese, with 1 false alarm on 12. And on your own site, each project shows how many findings your team confirmed and how many it dismissed. <a href="evaluation.html">The full evaluation</a>.</p>
+
+<h2>Your data stays in Atlassian.</h2>
+<p>Drift Radar is built on Atlassian Forge. The language model is called through Forge LLMs, Atlassian's own model service, and the app declares no external network access. It reads only what it needs to judge a page. <a href="privacy.html">What it reads and stores</a>.</p>
+
+<h2>Questions people ask first</h2>
+<dl>
+<dt>Does it change my pages? No.</dt>
+<dd>It suggests, and posts the suggestion as a comment when you click. The page body is never edited by the app.</dd>
+<dt>What does it miss? In the published test, 1 wrong page of 22.</dt>
+<dd>It did not report that page because the platform's content filter refused to read it, and Drift Radar marked the page "Couldn't check" instead of guessing. It raised 1 false alarm on 32 correct pages.</dd>
+<dt>Where do I see the findings? In Jira, in Confluence and through agents.</dt>
+<dd>On the Jira work item, on a project page with every finding, under the title of the Confluence page, and through the Rovo agent Drift Steward or any MCP client.</dd>
+<dt>What does it cost? It is free to install.</dt>
+<dd>The model calls are paid by the developer, with a hard spending ceiling per site.</dd>
+<dt>How do I try it? One install link, then Load demo data.</dt>
+<dd>The link installs it in Jira and Confluence on the same site. Open the Drift Radar tab of an empty project and press Load demo data. Three work items and three pages appear, and the findings follow within half a minute.</dd>
+</dl>
+
+<div class="cta">
+<h2>Close a ticket. See which pages it just made wrong.</h2>
+<a class="btn" href="https://developer.atlassian.com/console/install/fc9373d7-b299-4ed8-8dab-c718097f48b5?signature=AYABeETANLkpqP2VJjHt5pvA36MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBqSAluX25ev2%2FRv5AC%2FEagAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKPQmRIaKzLGwxAbFwIBEIA7tsTw%2Bu2BI7RA6WMSJDEKJXYKI80EfxZWA3MpXEp%2By061xW0gp9%2FJHXP%2BjSYfAbEKRo68sI7soeaAjNYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGU1EEh7aDS7h4YgyGYRAMdAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMSBRGEYQFlcKE2SqIAgEQgDsa3oGpKg6dapoV9Cp8p5jPoHwP0NnWHZxKWls%2F%2FdtKgkEObk9yduQEm5LzcHwUSXxkEefyKRJWsQie3QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAV14BMV33K4EZet4XY03aCAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAz3piYXe4vM1GayD54CARCAO216xPPCmGRNH9dnemU3E%2Bpz5jgiPWrFx4c2A4nMd4T4vKno6tI8VVYOliqJqQWEHwuFa6QxolI4enixAgAAAAAMAAAQAAAAAAAAAAAAAAAAANCl3FOZJ%2FMAk0JxEydVRvz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJgNK5AfQjG9ncdtp3jj38HfVpUt5TSKGBP3aQOdQeLqazDTNdANJ4bG8LjyrE0WMBYlktnsdz6wU%2Brdit5%2BKhDDJk%3D&amp;product=confluence&amp;product=jira">Install in Jira and Confluence</a>
+<p class="note">Free to install. One link installs both.</p>
+</div>
 
 <nav>
 <a href="evaluation.html">Evaluation</a>

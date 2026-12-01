@@ -51,7 +51,18 @@ td.miss { color: var(--link); font-weight: 600; }
 <tr><td>Real changes from the Apache Airflow project</td><td>24</td><td>9 of 10</td><td>13 of 14</td></tr>
 <tr><td><strong>Total</strong></td><td><strong>54</strong></td><td><strong>21 of 22</strong></td><td><strong>31 of 32</strong></td></tr>
 </table></div>
-<p>Each case is a Jira work item moved to Done with a Confluence page linked to it. The normal path ran on development build 7.35.0: the Done trigger queued the item and Drift Radar read the page. Nothing in the prompts or the code was changed after these sets were first run. Production 2.3.0, released the same day, carries the same assessment code.</p>
+<p>Each case is a Jira work item moved to Done with a Confluence page linked to it. The normal path ran on development build 7.35.0: the Done trigger queued the item and Drift Radar read the page. Nothing in the prompts or the code was changed after these sets were first run. Production 2.3.0 and 3.0.0, both released the same day, carry the same assessment code.</p>
+
+<h2>Other languages</h2>
+<div class="table"><table>
+<tr><th>Language</th><th>Wrong pages found</th><th>Right pages left alone</th></tr>
+<tr><td>German</td><td>3 of 3</td><td>3 of 3</td></tr>
+<tr><td>Spanish</td><td>3 of 3</td><td>3 of 3</td></tr>
+<tr><td>Japanese</td><td>3 of 3</td><td>2 of 3</td></tr>
+<tr><td>English work item, page in another language</td><td>3 of 3</td><td>3 of 3</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>12 of 12</strong></td><td><strong>11 of 12</strong></td></tr>
+</table></div>
+<p>One more blind set of 24 cases, run once on 1 December 2026 with the same assessment code. The one miss is a Japanese API page and a new optional retry setting whose default keeps the documented behaviour: it was flagged at 95% and the second look kept the flag. This is a small check that the app is not English-only, not an accuracy figure per language.</p>
 
 <h2>How a page is judged</h2>
 <ul>
@@ -137,7 +148,7 @@ td.miss { color: var(--link); font-weight: 600; }
 </ul>
 
 <h2>What this does and does not show</h2>
-<p>On documents written by someone who never saw the prompts, and on real changes from an open-source project, Drift Radar found 21 of 22 pages that had become wrong, quoted the wrong sentence, and raised one false alarm on 32 correct pages. The one wrong page it did not report, it reported as not checked. It does not give a false-alarm rate for everyday use: 32 correct pages is a small sample, the real-world ones are inferred, and they come from one project. It does not cover pages found by search (only linked pages), other languages, or very large spaces.</p>
+<p>On documents written by someone who never saw the prompts, and on real changes from an open-source project, Drift Radar found 21 of 22 pages that had become wrong, quoted the wrong sentence, and raised one false alarm on 32 correct pages. The one wrong page it did not report, it reported as not checked. It does not give a false-alarm rate for everyday use: 32 correct pages is a small sample, the real-world ones are inferred, and they come from one project. It does not cover pages found by search (only linked pages) or very large spaces. Other languages were checked on 24 pages only.</p>
 
 <nav>
 <a href="index.html">Drift Radar</a>
