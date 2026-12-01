@@ -37,76 +37,107 @@ td.miss { color: var(--link); font-weight: 600; }
 <main>
 <a href="index.html"><img class="lockup" src="assets/lockup-horizontal.svg" alt="Drift Radar"></a>
 <h1>How often is it right?</h1>
-<p class="lead">Two sets it was never tuned on, run once through the real product on 27 November 2026. Every miss is listed below.</p>
+<p class="lead">Two fresh sets it had never seen, run once through the real product on 1 December 2026. Every miss is listed below.</p>
 
 <div class="stats">
-<div class="stat"><b>30<span>/30</span></b><p>pages that finished work had made wrong were found, each with the false sentence quoted</p></div>
-<div class="stat"><b>4<span>/26</span></b><p>false alarms on pages that were still right, mostly pages that did not mention a bug fix</p></div>
+<div class="stat"><b>21<span>/22</span></b><p>pages that finished work had made wrong were found, each with the false sentence quoted</p></div>
+<div class="stat"><b>1<span>/32</span></b><p>false alarm on pages that were still right</p></div>
 </div>
 
 <h2>Results</h2>
 <div class="table"><table>
 <tr><th>Set</th><th>Cases</th><th>Wrong pages found</th><th>Right pages left alone</th></tr>
-<tr><td>Held-out cases, written before any run</td><td>40</td><td>20 of 20</td><td>19 of 20</td></tr>
-<tr><td>Real changes from the Prometheus project</td><td>16</td><td>10 of 10</td><td>3 of 6</td></tr>
+<tr><td>Held-out cases, written blind</td><td>30</td><td>12 of 12</td><td>18 of 18</td></tr>
+<tr><td>Real changes from the Apache Airflow project</td><td>24</td><td>9 of 10</td><td>13 of 14</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>54</strong></td><td><strong>21 of 22</strong></td><td><strong>31 of 32</strong></td></tr>
 </table></div>
-<p>Each case is a Jira work item moved to Done with a Confluence page linked to it. The normal path ran: the Done trigger queued the item, Drift Radar read the page and asked Claude Haiku through Forge LLMs whether the finished work made it wrong. In the Prometheus set the quoted sentence contained the exact line the maintainers later changed, in all 10 cases. No prompt was changed after seeing any of these results.</p>
+<p>Each case is a Jira work item moved to Done with a Confluence page linked to it. The normal path ran on development build 7.35.0: the Done trigger queued the item and Drift Radar read the page. Nothing in the prompts or the code was changed after these sets were first run. Production 2.3.0, released the same day, carries the same assessment code.</p>
+
+<h2>How a page is judged</h2>
+<ul>
+<li><strong>First read.</strong> Claude Haiku 4.5 (Forge LLMs) reads the issue and the whole page and either clears the page or flags it, quoting the sentence it believes is now false.</li>
+<li><strong>Second look.</strong> A flagged page with a quote that really stands on the page goes to Claude Sonnet 4.6 (Forge LLMs). It sees the issue, the one section the quote is in and the quoted statement, and answers one question: can a reader still rely on this statement? It can only clear a finding, never create one. If it cannot answer, the first verdict stands.</li>
+</ul>
+<p>The first read alone flagged 18 of the 32 correct pages. The second look cleared 17 of them and cleared none of the 21 true findings.</p>
 
 <h2>How the sets were built</h2>
-<p><strong>Held-out set, 40 cases.</strong> Written by a separate author who never saw the assessment prompt, then labelled again by a second, blind annotator from the issue and page alone: both agreed on all 40.</p>
+<p><strong>Held-out set, 30 cases</strong> (12 expected wrong, 18 expected right). Written by a separate author who was not allowed to read the prompts, the app code or earlier results, and committed before the run. A second, blind annotator labelled all 30 in shuffled order from the issue and page alone: 30 of 30 agreed.</p>
 <ul>
-<li>20 pages the work made wrong: a number in prose, in a table and in a code block, a renamed command-line flag and environment variable, a changed hostname, default, owner, schedule, permission, retention and response target, a removed feature, a removed API version, one change that breaks two sections, a runbook with a change-history list, a paraphrase with little shared wording, and two pages longer than 20,000 characters.</li>
-<li>20 pages that stay right: release notes, a changelog, two postmortems, two decision records, meeting notes, another product and another component using the same terms, two pages already updated, two internal refactors, a cosmetic fix, a change closed as Won't Do, two related pages, a purely additive feature, another plan scope, and a stated limit that remains true.</li>
+<li>Right pages: regression fixes after which the product again does what the page says, bug fixes the page never mentions, new optional flags, events and metrics, a field made optional, performance fixes, "at least" and "usually" wording that stays true, plus release notes, a postmortem, a declined issue, another product using the same term and a page already updated.</li>
+<li>Wrong pages: a deprecated command and a deprecated authentication method still presented as the way to do it, lifted restrictions, statements now false for one plan or one region only, a wrong value that sits only in a table cell or only in a code line, a bug described as how things work, and two pages longer than 20,000 characters (one wrong, one right).</li>
 </ul>
-<p><strong>Prometheus set, 16 cases.</strong> Resolved issues of <a href="https://github.com/prometheus/prometheus">prometheus/prometheus</a> and its documentation, which is under the Apache License 2.0. The answer comes from what the maintainers did:</p>
+<p><strong>Apache Airflow set, 24 cases.</strong> Closed issues of <a href="https://github.com/apache/airflow">apache/airflow</a> and its documentation, which is under the Apache License 2.0. The answer comes from what the maintainers did:</p>
 <ul>
-<li>10 expected wrong: the merged fix for the issue also edited a statement in the docs. The page is that doc file before the fix.</li>
-<li>6 expected right: the merged fix touched no doc file; the page is a related doc of the same time, read to make sure nothing on it became false. This answer is inferred, so it is weaker than for the 10.</li>
-<li>Issue texts are paraphrased without names, plus one sentence on what the merged fix did, because Drift Radar also reads comments and linked pull requests.</li>
+<li>10 expected wrong: the merged fix for the issue also removed or rewrote a statement in the docs. The page is that doc file before the fix, and the removed line is on the page.</li>
+<li>14 expected right: the merged fix touched no doc file; the page is a clearly related doc at the merge revision, read to make sure nothing on it became false. 11 are bug fixes (5 of them regression fixes), 3 are additive features. This answer is inferred, so it is weaker than for the 10.</li>
+<li>Every issue, pull request and revision was checked through the GitHub API. Issue texts are paraphrased without names.</li>
 </ul>
+<p class="note">One disclosure: the person who designed the second look had seen a one-line summary of each held-out case (not the issue or page texts) before designing it. The design was driven by the misses on the older sets below, and it uses no words specific to any case.</p>
 
 <h2>Every miss</h2>
 <div class="table"><table>
 <tr><th>Case</th><th>Expected</th><th>Got</th><th>What happened</th></tr>
-<tr><td>Deploy time limit</td><td>right</td><td class="miss">wrong, 85%</td><td>Deploys got faster, from 14 to 9 minutes. The page says they "usually finish in under 20 minutes", which is still true; the model proposed tightening it.</td></tr>
-<tr><td>Prometheus label_replace</td><td>right</td><td class="miss">wrong, 85%</td><td>A bug fix for range queries. The model said the page does not describe the fixed behaviour; nothing on it became false.</td></tr>
-<tr><td>Prometheus Azure discovery</td><td>right</td><td class="miss">wrong, 85%</td><td>A regression fix. The page already says the client ID is only required for OAuth; the model asked for a clarification.</td></tr>
-<tr><td>Prometheus config reload</td><td>right</td><td class="miss">wrong, 95%</td><td>A bug fix for files in subdirectories. The page already promises reloads for any referenced file; the model asked to mention subdirectories.</td></tr>
+<tr><td>Airflow lineage backend removed</td><td>wrong</td><td class="miss">not checked</td><td>Forge LLMs refused the request for this page on both models (its content filter answered "Jailbreak/Prompt Injection" for the first model and "Illegal Activity" for the second). Drift Radar showed the page as "Couldn't check" instead of guessing. The page is ordinary Airflow documentation; the filter is outside the app's control.</td></tr>
+<tr><td>Airflow Oracle expire_time extra</td><td>right</td><td class="miss">wrong, 90%</td><td>An additive feature: a new optional connection parameter. The page's list of supported parameters is now incomplete but nothing on it is false. The first read flagged it and the second look kept the flag.</td></tr>
 </table></div>
-<p>All four pages were incomplete about the change but not wrong, and three of the changes are bug fixes. This is the main weakness we found. It is not fixed on this page: a prompt change aimed at it has to be measured on a new held-out set, not on this one.</p>
 
-<h2>All Prometheus cases</h2>
+<h2>All Apache Airflow cases</h2>
 <div class="table"><table>
 <tr><th>Change</th><th>Docs edited by maintainers</th><th>Drift Radar</th><th>Sources</th></tr>
-<tr><td>no-default-scrape-port flag removed</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/13959">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14160">fix</a></td></tr>
-<tr><td>holt_winters renamed</td><td>yes</td><td>wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/2458">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14930">fix</a></td></tr>
-<tr><td>expand-external-labels flag removed</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/14486">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14657">fix</a></td></tr>
-<tr><td>Scaleway instances without a private IP</td><td>yes</td><td>wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/13940">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/13941">fix</a></td></tr>
-<tr><td>histogram_stddev mean for custom buckets</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/16439">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/16444">fix</a></td></tr>
-<tr><td>le and quantile labels normalised</td><td>yes</td><td>wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/14485">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/15164">fix</a></td></tr>
-<tr><td>Range selections left-open</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/13213">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/13904">fix</a></td></tr>
-<tr><td>Scrape interval relabelling no longer experimental</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/13849">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/13895">fix</a></td></tr>
-<tr><td>Azure AD system-assigned identity</td><td>yes</td><td>wrong, 90%</td><td><a href="https://github.com/prometheus/prometheus/issues/13500">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/16421">fix</a></td></tr>
-<tr><td>Hetzner datacenter label deprecated</td><td>yes</td><td>wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/17803">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/17850">fix</a></td></tr>
-<tr><td>histogram_fraction NaN fix</td><td>no</td><td>right</td><td><a href="https://github.com/prometheus/prometheus/issues/17367">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/17424">fix</a></td></tr>
-<tr><td>label_replace merge in range queries</td><td>no</td><td class="miss">wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/15114">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/17703">fix</a></td></tr>
-<tr><td>Docker discovery on IPv6-only networks</td><td>no</td><td>right</td><td><a href="https://github.com/prometheus/prometheus/issues/18713">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/18778">fix</a></td></tr>
-<tr><td>Azure discovery identity regression</td><td>no</td><td class="miss">wrong, 85%</td><td><a href="https://github.com/prometheus/prometheus/issues/16634">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/18323">fix</a></td></tr>
-<tr><td>Remote write sample age limit corruption</td><td>no</td><td>right</td><td><a href="https://github.com/prometheus/prometheus/issues/13979">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/14078">fix</a></td></tr>
-<tr><td>Config reload for files in subdirectories</td><td>no</td><td class="miss">wrong, 95%</td><td><a href="https://github.com/prometheus/prometheus/issues/15673">issue</a> · <a href="https://github.com/prometheus/prometheus/pull/16340">fix</a></td></tr>
+<tr><td>scheduler.tasks.running metric removed</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/29578">issue</a> · <a href="https://github.com/apache/airflow/pull/30374">fix</a></td></tr>
+<tr><td>SequentialExecutor removed</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/48522">issue</a> · <a href="https://github.com/apache/airflow/pull/48528">fix</a></td></tr>
+<tr><td>DebugExecutor removed</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/48523">issue</a> · <a href="https://github.com/apache/airflow/pull/48579">fix</a></td></tr>
+<tr><td>LocalExecutor parallelism of 0</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/57495">issue</a> · <a href="https://github.com/apache/airflow/pull/57579">fix</a></td></tr>
+<tr><td>EmailOperator moved to the SMTP provider</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/30530">issue</a> · <a href="https://github.com/apache/airflow/pull/46573">fix</a></td></tr>
+<tr><td>Task execution timeout enforcement</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/74716">issue</a> · <a href="https://github.com/apache/airflow/pull/74869">fix</a></td></tr>
+<tr><td>Clearing a task no longer keeps its state</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/72929">issue</a> · <a href="https://github.com/apache/airflow/pull/76806">fix</a></td></tr>
+<tr><td>Helm Chart minimum Airflow version</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/60141">issue</a> · <a href="https://github.com/apache/airflow/pull/61018">fix</a></td></tr>
+<tr><td>Lineage backend removed</td><td>yes</td><td class="miss">not checked</td><td><a href="https://github.com/apache/airflow/issues/48388">issue</a> · <a href="https://github.com/apache/airflow/pull/48421">fix</a></td></tr>
+<tr><td>pydantic extra removed</td><td>yes</td><td>wrong</td><td><a href="https://github.com/apache/airflow/issues/44436">issue</a> · <a href="https://github.com/apache/airflow/pull/44552">fix</a></td></tr>
+<tr><td>Branch callable returning None</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/54340">issue</a> · <a href="https://github.com/apache/airflow/pull/54991">fix</a></td></tr>
+<tr><td>partial() with shared default_args</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/50389">issue</a> · <a href="https://github.com/apache/airflow/pull/50525">fix</a></td></tr>
+<tr><td>xcom_push of None</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/55062">issue</a> · <a href="https://github.com/apache/airflow/pull/55080">fix</a></td></tr>
+<tr><td>Continuous schedule with a future start date</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/45081">issue</a> · <a href="https://github.com/apache/airflow/pull/45175">fix</a></td></tr>
+<tr><td>Empty task group dependencies</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/47947">issue</a> · <a href="https://github.com/apache/airflow/pull/49034">fix</a></td></tr>
+<tr><td>expect_airflow=False in external Python</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/54766">issue</a> · <a href="https://github.com/apache/airflow/pull/54809">fix</a></td></tr>
+<tr><td>Deferrable HTTP operator with basic auth</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/46863">issue</a> · <a href="https://github.com/apache/airflow/pull/52050">fix</a></td></tr>
+<tr><td>Cleared running tasks stuck in restarting</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/55045">issue</a> · <a href="https://github.com/apache/airflow/pull/55084">fix</a></td></tr>
+<tr><td>Sensor rescheduling without end</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/45050">issue</a> · <a href="https://github.com/apache/airflow/pull/45224">fix</a></td></tr>
+<tr><td>Metric tags with a slash in the file path</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/30716">issue</a> · <a href="https://github.com/apache/airflow/pull/42934">fix</a></td></tr>
+<tr><td>MSSQL hook connection extras</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/43798">issue</a> · <a href="https://github.com/apache/airflow/pull/44310">fix</a></td></tr>
+<tr><td>Variable import with descriptions</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/46764">issue</a> · <a href="https://github.com/apache/airflow/pull/46799">fix</a></td></tr>
+<tr><td>Oracle expire_time connection extra</td><td>no</td><td class="miss">wrong, 90%</td><td><a href="https://github.com/apache/airflow/issues/32844">issue</a> · <a href="https://github.com/apache/airflow/pull/49521">fix</a></td></tr>
+<tr><td>SSH hook host proxy command</td><td>no</td><td>right</td><td><a href="https://github.com/apache/airflow/issues/43636">issue</a> · <a href="https://github.com/apache/airflow/pull/44565">fix</a></td></tr>
 </table></div>
-<p class="note">Page excerpts come from the Prometheus documentation, copyright The Prometheus Authors, Apache License 2.0, converted to Confluence format and trimmed to the relevant sections.</p>
+<p class="note">Page excerpts come from the Apache Airflow documentation, copyright The Apache Software Foundation, Apache License 2.0, converted to Confluence format and trimmed to the relevant sections.</p>
+
+<h2>How we got here</h2>
+<p>Older sets were used to choose the design, so their numbers are not a measurement of accuracy. They show what was tried and what failed.</p>
+<div class="table"><table>
+<tr><th>Date</th><th>Build and change</th><th>Wrong pages found</th><th>False alarms on right pages</th></tr>
+<tr><td>27 Nov</td><td>First prompt. Held-out 1 (40) and Prometheus (16)</td><td>30 of 30</td><td>4 of 26</td></tr>
+<tr><td>28 Nov</td><td>Reworded prompt ("a page that only leaves the change out is not affected"). Four sets, 116 cases</td><td>54 of 54</td><td>15 of 62</td></tr>
+<tr><td>1 Dec</td><td>The model judges its own quote in the same answer. <strong>Rejected and reverted</strong></td><td>54 of 54</td><td>18 of 62</td></tr>
+<tr><td>1 Dec</td><td>Second look by a stronger model. Same four sets</td><td>54 of 54</td><td>1 of 61</td></tr>
+</table></div>
+<ul>
+<li>The four older sets are Held-out 1 (40 cases), Held-out 2 (40), Prometheus (16) and Argo CD (20).</li>
+<li>Why wording alone did not work: in its false alarms the first model wrote things like "the statement is still accurate in principle" in its own reason and flagged the page anyway. Asking it to judge its quote in the same answer made it worse. A separate call that sees only the statement fixed it.</li>
+<li>The one remaining false alarm on the older sets is a Prometheus data-corruption fix: the first read flagged the page without a quotable sentence, so the second look had nothing to re-read. A finding without a quote is kept on purpose, because in the same run one true finding also had no verified quote.</li>
+<li>In the last row one held-out case (expected right) had not been assessed: the site's own daily AI spending ceiling stopped the run, as designed.</li>
+<li>An earlier, smaller 13-case set was tuned after its misses and is not reported at all.</li>
+</ul>
 
 <h2>Run notes</h2>
 <ul>
-<li>The first Prometheus run loaded only 13 of the 16 cases: real documents share titles, and Confluence refused a second page with the same title. The loader now numbers its evaluation pages, and the whole set was run again; the tables show that complete second run.</li>
-<li>Between the two runs the 13 shared cases gave the same verdict except one: the sample-age-limit fix was flagged at 85% without a quoted sentence the first time and passed the second time. The model is not fully deterministic at the edge.</li>
-<li>Confidence does not separate the misses cleanly: three came at 85% and one at 95%, while some correct findings came at 85-90%.</li>
-<li>The 69 assessments of all runs cost about 28 cents of Forge LLM usage in total.</li>
+<li>The fresh sets ran on a separate Atlassian site kept only for evaluation, so the judged production install was not touched.</li>
+<li>The model is not fully deterministic at the edge: one Prometheus case has flipped between runs.</li>
+<li>Confidence does not separate hits from misses: the one false alarm on the fresh sets came at 90%, true findings at 90 to 95%.</li>
+<li>The final run (54 fresh cases plus a 16-case Prometheus rerun) cost about 32 cents for the first read and 36 cents for the second look. A second look costs about 0.7 cents and happens only for flagged pages.</li>
 </ul>
 
 <h2>What this does and does not show</h2>
-<p>On documents written by someone who never saw the prompt, and on real changes from a large open-source project, Drift Radar found every page that had become wrong and quoted the wrong sentence. It does not give a false-alarm rate for everyday use: 26 right pages is a small sample, and the real-world ones are inferred. An earlier, smaller test set was tuned after its misses, so it is not reported here.</p>
+<p>On documents written by someone who never saw the prompts, and on real changes from an open-source project, Drift Radar found 21 of 22 pages that had become wrong, quoted the wrong sentence, and raised one false alarm on 32 correct pages. The one wrong page it did not report, it reported as not checked. It does not give a false-alarm rate for everyday use: 32 correct pages is a small sample, the real-world ones are inferred, and they come from one project. It does not cover pages found by search (only linked pages), other languages, or very large spaces.</p>
 
 <nav>
 <a href="index.html">Drift Radar</a>
